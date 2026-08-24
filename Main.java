@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
@@ -14,16 +13,15 @@ public class Main {
     Key key3 = new Key("database-key", 2, false);
     Key key4 = new Key("random-key", 1, true);
 
-    ArrayList<Key> tmpStorage = new ArrayList<>();
-    tmpStorage.add(newKey);
-    tmpStorage.add(key2);
-    tmpStorage.add(key3);
-    System.out.println("Challenge");
-    //System.out.println(tmpStorage.get(0).getName());
-    for(Key k : tmpStorage) {
-      if(k.isActive()) {
-        System.out.println(k);
-      }
-    }
+    KeyVault vault = new KeyVault();
+
+    vault.addKey(key2);
+
+    System.out.println(vault.get("customer-key"));
+
+
+    System.out.println(vault.containsKey("customer-key"));
+    System.out.println(vault.containsKey("random-key"));
+
   }
 }
